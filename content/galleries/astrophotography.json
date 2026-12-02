@@ -9,6 +9,14 @@
   },
   "photos": [
     {
+      "image": "/photos/uploads/lobster-claw-nebula.jpg",
+      "caption": "Lobster Claw Nebula (Sh2-157)"
+    },
+    {
+      "image": "/photos/uploads/spaghetti-nebula-sh2-240.jpg",
+      "caption": "Spaghetti Nebula (Sh2-240)"
+    },
+    {
       "image": "/photos/astrophotography/heart-nebula-ic-1805.jpg",
       "caption": "Heart Nebula (IC 1805)"
     },
