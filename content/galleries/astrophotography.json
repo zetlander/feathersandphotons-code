@@ -9,6 +9,10 @@
   },
   "photos": [
     {
+      "image": "/photos/uploads/ic417.jpg",
+      "caption": "IC417 Spider Nebula"
+    },
+    {
       "image": "/photos/uploads/lobster-claw-nebula.jpg",
       "caption": "Lobster Claw Nebula (Sh2-157)"
     },
