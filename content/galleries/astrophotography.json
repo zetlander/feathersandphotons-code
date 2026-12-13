@@ -9,6 +9,10 @@
   },
   "photos": [
     {
+      "image": "/photos/uploads/ngc1491.jpg",
+      "caption": "NGC1491 Fossil Footprint Nebula"
+    },
+    {
       "image": "/photos/uploads/ic417.jpg",
       "caption": "IC417 Spider Nebula"
     },
