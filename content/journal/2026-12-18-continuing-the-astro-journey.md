@@ -1,6 +1,6 @@
 {
 "draft": false,
-  "title": "Continuing the Astro journey",
+  "title": "Development of a new tool for Astro targets",
   "date": "2026-12-18",
   "summary": "Development of a web-based tool to select targets\nhttps://deepskytargets.com/"
 }
