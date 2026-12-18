@@ -7,8 +7,9 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const ROOT = path.dirname(new URL(import.meta.url).pathname)
+const ROOT = path.dirname(fileURLToPath(import.meta.url))
 const OUT = path.join(ROOT, '_site')
 const STATIC = path.join(ROOT, 'static')
 const CONTENT = path.join(ROOT, 'content')
@@ -267,6 +268,7 @@ ${image ? `<meta property="og:image" content="https://feathersandphotons.com${es
   <nav aria-label="Main">
     ${nav.map((n) => `<a href="${n.href}"${n.key === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('\n    ')}
   </nav>
+  <img class="site-badge" src="/assets/feathersandphotons-badge.png?v=1" width="88" height="88" alt="">
 </header>
 <main id="main">
 ${body}
