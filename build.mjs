@@ -8,6 +8,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import crypto from 'node:crypto'
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url))
 const OUT = path.join(ROOT, '_site')
@@ -26,6 +27,18 @@ const slugify = (s) =>
     .replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 
 const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'))
+
+// Address of a file in static/assets/, stamped with a short fingerprint of its contents
+// (e.g. /assets/site.css?v=3f9a1c2b). When the file changes, so does the address, so
+// browsers fetch the new copy straight away instead of using the one they saved.
+const assetVersions = new Map()
+function asset(name) {
+  if (!assetVersions.has(name)) {
+    const bytes = fs.readFileSync(path.join(STATIC, 'assets', name))
+    assetVersions.set(name, crypto.createHash('sha256').update(bytes).digest('hex').slice(0, 8))
+  }
+  return `/assets/${name}?v=${assetVersions.get(name)}`
+}
 
 function write(rel, html) {
   const file = path.join(OUT, rel)
@@ -259,7 +272,7 @@ ${image ? `<meta property="og:image" content="https://feathersandphotons.com${es
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="${asset('site.css')}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -268,7 +281,7 @@ ${image ? `<meta property="og:image" content="https://feathersandphotons.com${es
   <nav aria-label="Main">
     ${nav.map((n) => `<a href="${n.href}"${n.key === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('\n    ')}
   </nav>
-  <img class="site-badge" src="/assets/feathersandphotons-badge.png?v=1" width="88" height="88" alt="">
+  <img class="site-badge" src="${asset('feathersandphotons-badge.png')}" width="88" height="88" alt="">
 </header>
 <main id="main">
 ${body}
@@ -392,7 +405,7 @@ for (const g of galleries) {
     <button type="button" class="round viewer-next" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </div>
-<script src="/assets/viewer.js" defer></script>`
+<script src="${asset('viewer.js')}" defer></script>`
   write(`${g.slug}/index.html`, layout({ title: g.title, current: g.slug, body, image: g.cover?.image || g.photos[0]?.image, description: `${g.title} — ${plural(g.photos.length)} by K. H. Williamson.` }))
 }
 
