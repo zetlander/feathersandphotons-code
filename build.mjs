@@ -277,11 +277,13 @@ ${image ? `<meta property="og:image" content="https://feathersandphotons.com${es
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header wrap">
-  <a class="brand" href="/">Feathers <span>&amp;</span> Photons</a>
+  <div class="brand-row">
+    <a class="brand" href="/">Feathers <span>&amp;</span> Photons</a>
+    <img class="site-badge" src="${asset('feathersandphotons-badge.png')}" width="88" height="88" alt="">
+  </div>
   <nav aria-label="Main">
     ${nav.map((n) => `<a href="${n.href}"${n.key === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('\n    ')}
   </nav>
-  <img class="site-badge" src="${asset('feathersandphotons-badge.png')}" width="88" height="88" alt="">
 </header>
 <main id="main">
 ${body}
