@@ -9,6 +9,10 @@
   },
   "photos": [
     {
+      "image": "/photos/uploads/tern-4.jpg",
+      "caption": "Dungeness crab"
+    },
+    {
       "image": "/photos/uploads/point-lobos-exploding-wave-5.jpg",
       "caption": "Point Lobos waves"
     },
