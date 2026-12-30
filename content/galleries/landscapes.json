@@ -25,24 +25,16 @@
       "caption": "Sunrise over Mono Lake"
     },
     {
-      "image": "/photos/uploads/portugal-32-of-75-.jpg",
-      "caption": "Obidos, Portugal"
-    },
-    {
-      "image": "/photos/uploads/new-zealand-48-of-61-.jpg",
-      "caption": "Mount Cook, New Zealand"
-    },
-    {
       "image": "/photos/uploads/new-zealand-13-of-61-.jpg",
       "caption": "Wai-O-Tapu hot springs, Rotorua, New Zealand"
     },
     {
       "image": "/photos/uploads/portfolio-1-6-of-12-.jpg",
-      "caption": "Sol Duc Falls, Olympic NP, Oregon"
+      "caption": "Sol Duc Falls, Olympic NP, Washington"
     },
     {
       "image": "/photos/uploads/utah-9-of-90-.jpg",
-      "caption": "Tufa love, at Mono Lakes, California"
+      "caption": "Tufa love, at Mono Lake, California"
     },
     {
       "image": "/photos/uploads/utah-45-of-90-.jpg",
@@ -83,14 +75,6 @@
     {
       "image": "/photos/landscapes/sunrise-at-woodbridge-ecological-reserve.jpg",
       "caption": "Sunrise at Woodbridge Ecological Reserve"
-    },
-    {
-      "image": "/photos/landscapes/boiling-mud-pool-frozen-mid-splash.jpg",
-      "caption": "Boiling mud pool, frozen mid-splash"
-    },
-    {
-      "image": "/photos/uploads/droplets.jpg",
-      "caption": "Droplets"
     }
   ]
 }
